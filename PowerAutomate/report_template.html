@@ -1,0 +1,74 @@
+<html><body style='font-family:Malgun Gothic,sans-serif;margin:24px 32px;color:#0f172a;font-size:10px;background:#ffffff;'>
+<table style='width:100%;border-collapse:collapse;margin-bottom:6px;'>
+<tr>
+<td style='vertical-align:bottom;'>
+<div style='font-size:9px;color:#94a3b8;letter-spacing:2px;font-weight:600;margin-bottom:2px;'>CENTRAL R&D CENTER</div>
+<div style='font-size:18px;font-weight:700;color:#0f172a;letter-spacing:-0.5px;'>해석 의뢰서</div>
+</td>
+<td style='vertical-align:bottom;text-align:right;'>
+<div style='font-size:9px;color:#94a3b8;margin-bottom:2px;'>의뢰번호</div>
+<div style='font-size:14px;font-weight:700;color:#1b263b;letter-spacing:1px;'>@{triggerBody()?['text']}</div>
+</td>
+</tr>
+</table>
+<div style='height:3px;background:#1b263b;margin-bottom:3px;'></div>
+<div style='height:1px;background:#cbd5e1;margin-bottom:16px;'></div>
+<div style='font-size:9px;color:#1b263b;font-weight:700;letter-spacing:3px;margin-bottom:6px;'>SUMMARY · 요약 정보</div>
+<table style='width:100%;border-collapse:collapse;margin-bottom:16px;border-top:2px solid #1b263b;border-bottom:1px solid #cbd5e1;'>
+<tr>
+<td style='background:#f8fafc;font-weight:600;color:#475569;padding:6px 8px;width:70px;border-bottom:1px solid #e2e8f0;border-right:1px solid #cbd5e1;font-size:9px;'>요청자</td>
+<td style='padding:6px 8px;color:#0f172a;border-bottom:1px solid #e2e8f0;font-weight:500;font-size:11px;'>@{triggerBody()?['text_1']}</td>
+<td style='background:#f8fafc;font-weight:600;color:#475569;padding:6px 8px;width:70px;border-bottom:1px solid #e2e8f0;border-left:1px solid #e2e8f0;border-right:1px solid #cbd5e1;font-size:9px;'>팀</td>
+<td style='padding:6px 8px;color:#0f172a;border-bottom:1px solid #e2e8f0;font-weight:500;font-size:11px;'>@{triggerBody()?['text_2']}</td>
+</tr>
+<tr>
+<td style='background:#f8fafc;font-weight:600;color:#475569;padding:6px 8px;border-right:1px solid #cbd5e1;font-size:9px;'>요청일</td>
+<td style='padding:6px 8px;color:#0f172a;font-weight:500;font-size:11px;'>@{triggerBody()?['text_3']}</td>
+<td style='background:#f8fafc;font-weight:600;color:#475569;padding:6px 8px;border-left:1px solid #e2e8f0;border-right:1px solid #cbd5e1;font-size:9px;'>희망완료일</td>
+<td style='padding:6px 8px;color:#0f172a;font-weight:500;font-size:11px;'>@{triggerBody()?['text_4']}</td>
+</tr>
+</table>
+<div style='font-size:9px;color:#1b263b;font-weight:700;letter-spacing:3px;margin-bottom:6px;'>DETAIL · 상세 정보</div>
+<table style='width:100%;border-collapse:collapse;margin-bottom:16px;border-top:2px solid #1b263b;border-bottom:1px solid #cbd5e1;'>
+<tr>
+<td style='background:#f8fafc;font-weight:600;color:#475569;padding:6px 8px;width:70px;border-bottom:1px solid #e2e8f0;border-right:1px solid #cbd5e1;font-size:9px;'>품명</td>
+<td style='padding:6px 8px;color:#0f172a;border-bottom:1px solid #e2e8f0;font-weight:500;font-size:11px;'>@{triggerBody()?['text_5']}</td>
+<td style='background:#f8fafc;font-weight:600;color:#475569;padding:6px 8px;width:70px;border-bottom:1px solid #e2e8f0;border-left:1px solid #e2e8f0;border-right:1px solid #cbd5e1;font-size:9px;'>품번</td>
+<td style='padding:6px 8px;color:#0f172a;border-bottom:1px solid #e2e8f0;font-weight:500;font-size:11px;'>@{triggerBody()?['text_6']}</td>
+</tr>
+<tr>
+<td colspan='4' style='background:#f8fafc;font-weight:600;color:#475569;padding:6px 8px;border-bottom:1px solid #e2e8f0;border-left:4px solid #1b263b;font-size:9px;'>해석사유</td>
+</tr>
+<tr>
+<td colspan='4' style='padding:6px 10px;color:#0f172a;line-height:1.4;white-space:pre-wrap;background:#ffffff;border-bottom:1px solid #e2e8f0;font-size:10px;'>@{triggerBody()?['text_7']}</td>
+</tr>
+<tr>
+<td colspan='4' style='background:#f8fafc;font-weight:600;color:#475569;padding:6px 8px;border-bottom:1px solid #e2e8f0;border-left:4px solid #1b263b;font-size:9px;'>해석 조건 및 검토사항</td>
+</tr>
+<tr>
+<td colspan='4' style='padding:6px 10px;color:#0f172a;line-height:1.4;white-space:pre-wrap;background:#ffffff;font-size:10px;'>@{triggerBody()?['text_8']}</td>
+</tr>
+</table>
+<table style='width:100%;border-collapse:collapse;margin-top:12px;'>
+<tr>
+<td style='padding-top:8px;font-size:9px;color:#94a3b8;'>
+<span style='font-weight:600;color:#64748b;'>기술연구소</span> &nbsp;·&nbsp; Central R&D Center
+</td>
+</tr>
+</table>
+<div style='margin-top:12px;margin-bottom:6px;'>
+<div style='font-size:9px;color:#1b263b;font-weight:700;letter-spacing:3px;margin-bottom:6px;'>APPROVAL · 결재</div>
+<table style='border-collapse:collapse;width:300px;border:2px solid #1b263b;'>
+<tr>
+<td style='background:#1b263b;color:white;font-weight:700;font-size:9px;padding:5px 0;text-align:center;width:100px;border-right:1px solid #475569;'>구분</td>
+<td style='background:#1b263b;color:white;font-weight:700;font-size:9px;padding:5px 0;text-align:center;width:100px;border-right:1px solid #475569;'>결재자</td>
+<td style='background:#1b263b;color:white;font-weight:700;font-size:9px;padding:5px 0;text-align:center;width:100px;'>결재일</td>
+</tr>
+<tr>
+<td style='text-align:center;font-size:9px;font-weight:600;color:#334155;padding:5px 5px;border-right:1px solid #cbd5e1;border-top:1px solid #cbd5e1;background:#f8fafc;'>팀장 승인</td>
+<td style='text-align:center;font-size:9px;color:#0f172a;padding:5px 5px;border-right:1px solid #cbd5e1;border-top:1px solid #cbd5e1;font-weight:500;'>@{triggerBody()?['text_9']}</td>
+<td style='text-align:center;font-size:9px;color:#0f172a;padding:5px 5px;border-top:1px solid #cbd5e1;font-weight:500;'>@{triggerBody()?['text_10']}</td>
+</tr>
+</table>
+</div>
+</body></html>
