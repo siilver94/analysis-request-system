@@ -1,8 +1,10 @@
 # SharePoint List 스키마 정의
 
-**프로젝트**: 연구소 해석 의뢰 현황판
-**플랫폼**: Microsoft 365 (무료 플랜)
-**마지막 업데이트**: 2026-08-05
+해석 의뢰 시스템이 사용하는 SharePoint List의 컬럼 정의입니다. 같은 구조로 List를 만들면 앱 YAML을 그대로 연결할 수 있습니다.
+
+- **플랫폼**: Microsoft 365 (추가 라이선스 없이 사용 가능한 범위)
+- **컬럼명**: 표의 이름은 SharePoint **내부 이름** 기준입니다. 영문 내부명으로 만든 뒤 표시 이름만 한글로 바꾸는 것을 권장합니다.
+- **예시 값**: 문서에 나오는 이메일·의뢰번호는 모두 예시입니다.
 
 ---
 
@@ -15,7 +17,7 @@
 | Analysis_Request_Log_DB | 상태 변경 로그 | 타임라인 조회용 |
 | Analysis_Report_DB | 해석 보고서 전용 | 의뢰 첨부와 분리 |
 | UserInfo_DB | 사용자 정보 | 역할 판단용 |
-| Project_DB | 업무_계정·프로젝트명 조회 전용 (신규) | **읽기전용 참조**. "중앙기술연구소 DB" 사이트의 공용 리스트, 이 앱은 조회만 함 |
+| Project_DB | 업무_계정·프로젝트명 조회 전용 | **읽기전용 참조**. 조직 공용 프로젝트 목록 리스트, 이 앱은 조회만 함 |
 
 미사용 (연결만 되어있음):
 - Analysis_Request_Files (Document Library)
@@ -30,7 +32,7 @@
 | 컬럼명 | 타입 | 필수 | 비고 |
 |-------|------|------|------|
 | Title | Single line text | No | SharePoint 기본 제공. 해석명(제목) 저장 |
-| RequestNo | Single line text | No | 의뢰번호 (예: CAE26033) |
+| RequestNo | Single line text | No | 의뢰번호 (예: CAE26001) |
 | RequestIDKey | Single line text | No | 고유 키 (GUID 기반) |
 | Status | Choice | No | 아래 선택지 참고 |
 | RequesterName | Single line text | No | 등록자 이름 |
@@ -40,8 +42,8 @@
 | DepartmentName | Single line text | No | 부문명 |
 | ProductName | Single line text | No | 품명 |
 | PartNo | Single line text | No | 품번 |
-| WorkCategory | Single line text | No | **(신규)** 업무_계정. Project_DB 기준 "제품개발/기술개발/설계변경/원가절감" 중 선택 — 앱에서 필수 입력으로 검증(SharePoint 상은 Required 해제, 코드에서 직접 Patch하기 때문) |
-| ProjectName | Single line text | No | **(신규)** 프로젝트명. Project_DB에서 WorkCategory에 종속되어 선택 — 앱에서 필수 입력으로 검증 |
+| WorkCategory | Single line text | No | 업무_계정. Project_DB 기준 "제품개발/기술개발/설계변경/원가절감" 중 선택 — 앱에서 필수 입력으로 검증(SharePoint 상은 Required 해제, 코드에서 직접 Patch하기 때문) |
+| ProjectName | Single line text | No | 프로젝트명. Project_DB에서 WorkCategory에 종속되어 선택 — 앱에서 필수 입력으로 검증 |
 | AnalysisReason | Multiple lines of text | No | 해석 사유 |
 | AnalysisCondition | Multiple lines of text | No | 해석 조건 및 검토사항 |
 | SubmittedAt | Date and Time | No | 등록(제출) 일시 |
@@ -61,9 +63,9 @@
 
 > **해석명 저장 위치**: 폼에서 해석명은 기본 `Title` 필드에 저장됨 (display name "제목"). 코드에서는 `varSelectedRequest.제목`으로 접근.
 >
-> **첨부파일 변경 (중요)**: 의뢰 첨부파일은 이제 `Analysis_Request_Revision_DB`에 Revision별로 저장됨. 이 List의 `첨부 파일` 컬럼은 더 이상 쓰지 않음 (frmAnalysisRequest의 첨부 DataCard Visible=false 처리).
+> **첨부파일 변경 (중요)**: 의뢰 첨부파일은 `Analysis_Request_Revision_DB`에 Revision별로 저장됨. 이 List의 `첨부 파일` 컬럼은 더 이상 쓰지 않음 (frmAnalysisRequest의 첨부 DataCard Visible=false 처리).
 >
-> **WorkCategory/ProjectName (신규)**: 값의 원본은 Project_DB지만, 이 두 컬럼엔 선택된 텍스트값만 복사해서 저장(참조 키 아님). Project_DB에서 프로젝트명이 나중에 바뀌어도 과거 저장된 값은 그대로 유지됨(스냅샷 성격).
+> **WorkCategory/ProjectName**: 값의 원본은 Project_DB지만, 이 두 컬럼엔 선택된 텍스트값만 복사해서 저장(참조 키 아님). Project_DB에서 프로젝트명이 나중에 바뀌어도 과거 저장된 값은 그대로 유지됨(스냅샷 성격).
 
 **Status 선택지:**
 
@@ -92,8 +94,8 @@
 | AnalysisTitleSnapshot | Single line text | No | 해당 버전 해석명 스냅샷 |
 | ProductNameSnapshot | Single line text | No | 해당 버전 품명 스냅샷 |
 | PartNoSnapshot | Single line text | No | 해당 버전 품번 스냅샷 |
-| WorkCategorySnapshot | Single line text | No | **(신규)** 해당 버전 업무_계정 스냅샷 |
-| ProjectNameSnapshot | Single line text | No | **(신규)** 해당 버전 프로젝트명 스냅샷 |
+| WorkCategorySnapshot | Single line text | No | 해당 버전 업무_계정 스냅샷 |
+| ProjectNameSnapshot | Single line text | No | 해당 버전 프로젝트명 스냅샷 |
 | AnalysisReasonSnapshot | Multiple lines of text | No | 해당 버전 해석사유 스냅샷 |
 | AnalysisConditionSnapshot | Multiple lines of text | No | 해당 버전 해석조건 스냅샷 |
 | DepartmentNameSnapshot | Single line text | No | 해당 버전 부문 스냅샷 |
@@ -127,7 +129,7 @@
 | ActionAt | Date and Time | No | 처리 일시 |
 | RelatedRevisionNo | Number | No | 관련 Revision 번호 |
 
-**LogType 선택지 (⚠️ 이전 세션에서 추가됐으나 이 문서에 반영이 늦었던 항목 포함):**
+**LogType 선택지:**
 
     Submit              등록
     Modify              수정
@@ -138,7 +140,7 @@
     Assign              담당자 배정
     ProgressUpdate      진행 정보 업데이트
     Complete            작업 완료
-    AssigneeChanged     담당자 변경 (진행 중, 박윤주 팀장 전용)
+    AssigneeChanged     담당자 변경 (진행 중, 가상검증팀 팀장 전용)
     TitleChanged        해석명 변경 (가상검증팀)
 
 > **주의**: 새 LogType 값을 코드에서 Patch하기 전에, SharePoint에서 이 Choice 컬럼의 선택지에 해당 값을 먼저 추가해야 합니다. 선택지에 없는 값을 Patch하면 에러가 발생할 수 있습니다.
@@ -202,7 +204,7 @@
 | 부문 | Single line text | No | 부문명 |
 | 팀 | Single line text | No | 팀명 |
 | 직급2 | Single line text | No | 직급 (팀장, 소장, 이사 등) |
-| IsVAApprover | Yes/No | No | VA 승인자 여부 (개선 예정 — 현재 미사용) |
+| IsVAApprover | Yes/No | No | VA 승인자 여부 (개선 예정, 현재 미사용) |
 
 **역할 판단 로직 (WorkRequest_Screen OnVisible):**
 
@@ -220,22 +222,22 @@
     // 결재 권한자 판단
     Set(varIsTeamLeader, varMyJobGrade in ["팀장", "소장", "이사"]);
 
-    // VA 승인자 판단 (현재 이메일 하드코딩 — 추후 IsVAApprover 컬럼으로 개선 예정)
+    // VA 승인자 판단 (현재 이메일 고정값. 실제 승인자 주소로 교체해서 사용)
     Set(
         varIsVAApprover,
         varMyEmail in [
-            Lower("yoonju.park@tym.world"),
-            Lower("donghyeon.gim@tym.world")
+            Lower("va.lead@example.com"),
+            Lower("va.approver@example.com")
         ]
     );
-    Set(varVAApprover1Email, Lower("yoonju.park@tym.world"));
-    Set(varVAApprover2Email, Lower("donghyeon.gim@tym.world"));
+    Set(varVAApprover1Email, Lower("va.lead@example.com"));
+    Set(varVAApprover2Email, Lower("va.approver@example.com"));
 
 ---
 
-## 6. Project_DB (신규, 읽기전용 참조)
+## 6. Project_DB (읽기전용 참조)
 
-"중앙기술연구소 DB" 사이트에 있는 공용 리스트. 이 앱은 **조회만** 하며 데이터를 쓰지 않음(다른 앱/용도와 공유하는 리스트라 스키마 변경 불가).
+조직 공용 사이트에 있는 프로젝트 목록 리스트. 이 앱은 **조회만** 하며 데이터를 쓰지 않음(다른 앱/용도와 공유하는 리스트라 스키마 변경 불가).
 
 | 컬럼명(실사용) | 비고 |
 |-------|------|
@@ -291,7 +293,7 @@
 1. **VA 승인자 관리**: 현재 이메일 2개 하드코딩 → UserInfo_DB.IsVAApprover 컬럼으로 동적 관리
 2. **Revision 첨부 조회 화면**: galRevisionHistory에서 Rev 클릭 시 해당 Rev 첨부 조회 → 별도 화면으로 구성 예정
 3. **Document Library 활용 여부**: Analysis_Request_Files, Analysis_Report_Files 현재 미사용. 추후 검토
-4. **업무_계정 고정 목록 관리 (신규)**: 현재 "제품개발/기술개발/설계변경/원가절감" 4개가 코드에 하드코딩됨 → 추후 항목이 자주 바뀔 것 같으면 별도 설정용 컬렉션/리스트로 분리하는 것도 고려 가능(현재는 4개 고정이라 낮은 우선순위)
+4. **업무_계정 고정 목록 관리**: 현재 "제품개발/기술개발/설계변경/원가절감" 4개가 코드에 하드코딩됨 → 추후 항목이 자주 바뀔 것 같으면 별도 설정용 컬렉션/리스트로 분리하는 것도 고려 가능(현재는 4개 고정이라 낮은 우선순위)
 
 ---
 
