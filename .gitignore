@@ -1,0 +1,14 @@
+# Power Apps 앱 패키지 — 테넌트 ID, SharePoint 사이트 URL, 연결 정보가 포함되므로 커밋 금지
+*.msapp
+*.zip
+
+# 로컬에서 내보낸 원본(비식별화 전) 보관용
+/private/
+*.local.yaml
+*.local.md
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
