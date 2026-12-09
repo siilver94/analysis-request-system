@@ -1,4 +1,4 @@
-Copyright (c) 2026 [Allen Kim]
+Copyright (c) 2026 Allen Kim
 
 This project and all its contents (including but not limited to code, documentation, and images) are provided **for reference purposes only** under the following conditions:
 
@@ -10,4 +10,4 @@ This project and all its contents (including but not limited to code, documentat
 
 🔒 This project is **not open source**. Any use beyond internal reference requires prior written consent from the author.
 
-Contact: [siiilver9@gmail.com]
+Contact: open an issue at https://github.com/siilver94/analysis-request-system/issues
